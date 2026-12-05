@@ -10,7 +10,7 @@ class Solution:
 
             for c2 in range(c1,cols):
                 for r in range(rows):
-                    row_sum[r] += matrix[r][c2] 
+                    row_sum[r] += matrix[r][c2]
 
                 prefix_sum = 0
                 freq = {0:1}
@@ -20,7 +20,6 @@ class Solution:
 
                     count += freq.get(prefix_sum - target,0)
 
-                    freq[prefix_sum] = freq.get(prefix_sum,0) + 1
+                    freq[prefix_sum] = freq.get(prefix_sum,0)+1
 
         return count 
-        
