@@ -6,23 +6,20 @@ class Solution:
         while low <= high:
             mid = low + (high - low) // 2
 
-            total = 0
+            current_load = 0
             days_needed = 1
 
             for weight in weights:
-                if total + weight <= mid:
-                    total += weight
-                else:
+                if current_load + weight > mid:
                     days_needed += 1
-                    total = weight
+                    current_load = weight
+                else:
+                    current_load += weight
 
-            if days_needed <= days:
-                high = mid - 1
-            else:
+            if days_needed > days:
                 low = mid + 1
+            else:
+                high = mid - 1
 
         return low
-
-
-        
         
